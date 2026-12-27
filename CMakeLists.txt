@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.22.1)
 project(vk_canvas_android)
 
-set(REPO_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/../..)
+# The essential library is the submodule src_VkCanvasLbLaw (its root is the library; there is no core/ folder).
+set(REPO_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/src_VkCanvasLbLaw)
 
-add_subdirectory(${REPO_ROOT}/core ${CMAKE_BINARY_DIR}/core)
+add_subdirectory(${REPO_ROOT} ${CMAKE_BINARY_DIR}/core)
 
 # Slang shader compilation (shared sources at repo root; compiled .spv land in
 # the Gradle module's assets/ so AGP packages them into the APK).
